@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tae705 포트폴리오</title>
-<meta name="description" content="현장에서 쓰는 업무 시스템을 만들고 운영합니다. 프레임워크, WMS, MES, 팀 프로젝트 모음.">
+<title>최태훈 포트폴리오</title>
+<meta name="description" content="도메인을 배우고 시스템으로 만듭니다. 프레임워크, WMS, MES, 팀 프로젝트 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- 움직임을 준비하는 동안 화면을 잠깐 감춘다 (깜빡임 방지). 움직임 줄이기를 켠 사람과 스크립트가 실패한 경우에는 바로 보인다 -->
 <script>
 if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('is-prep');
-  setTimeout(function () { document.documentElement.classList.remove('is-prep'); }, 2500);
+  setTimeout(function () { if (!window.__pfStarted) document.documentElement.classList.remove('is-prep'); }, 2500);
 }
 </script>
 <style>
@@ -53,6 +53,23 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; border-radius: 8px; }
 .is-prep .page { visibility: hidden; }
+
+/* ===== 처음 열 때의 로딩 화면: 짙은 막 두 장이 위아래로 열린다 ===== */
+.loader { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; color: #fff; }
+.is-prep .loader, .is-loading .loader { display: flex; }
+.loader__p { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--deep); will-change: transform; }
+.loader__p--top { top: 0; }
+.loader__p--bottom { bottom: 0; }
+.loader__body { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: clamp(16px, 3vh, 28px); padding: var(--pad); }
+/* 글자는 위아래로만 가린다 (아래에서 솟아오르고, 좌우로는 화면 밖까지 흩어진다) */
+.loader__text { display: flex; white-space: nowrap; font-size: clamp(22px, 5.4vw, 68px); font-weight: 700; line-height: 1.25; letter-spacing: -.04em; clip-path: inset(0 -100vw); }
+.loader__text span { display: block; opacity: .22; will-change: transform, opacity; }  /* 흐리게 올라온 뒤 가운데부터 켜진다 */
+.loader__text span.is-accent { color: var(--mint); }
+/* 글자 너비만큼의 선이 가운데에서 양쪽으로 자란다 (숫자 없이 진행을 보여 준다) */
+.loader__line { display: flex; height: 2px; }
+.loader__line i { flex: 1; background: var(--mint); transform: scaleX(0); will-change: transform; }
+.loader__line i:first-child { transform-origin: right; }
+.loader__line i:last-child { transform-origin: left; }
 
 /* ===== 바탕: 점 무늬(캔버스) + 떠다니는 빛 ===== */
 .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -181,14 +198,14 @@ button { font: inherit; color: inherit; }
 
 <div class="page">
   <header class="top">
-    <span class="brand">Tae705</span>
+    <span class="brand">최태훈</span>
     <a class="ghost" data-magnet href="https://github.com/Tae705" target="_blank" rel="noopener">GitHub ↗</a>
   </header>
 
   <section class="intro">
-    <h1>현장에서 쓰는 업무 시스템을<br><em>만들고 운영합니다</em></h1>
+    <h1>도메인을 배우고<br><em>시스템으로 만듭니다</em></h1>
     <div class="intro__side">
-      <p class="intro__lead">프레임워크부터 WMS, MES, 팀 프로젝트까지. 프로젝트를 누르면 그 프로젝트의 주소로 이동합니다.</p>
+      <p class="intro__lead">지금은 WMS와 MES를, 앞으로는 더 많은 분야를. 프로젝트를 누르면 그 프로젝트의 주소로 이동합니다.</p>
       <dl class="stats">
         <div class="stat"><dt>프로젝트</dt><dd id="fact-total">0</dd></div>
         <div class="stat stat--live"><dt>가동 중</dt><dd id="fact-live">0</dd></div>
@@ -204,6 +221,14 @@ button { font: inherit; color: inherit; }
     </div>
     <div class="tiles" id="tiles"></div>
   </main>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <i class="loader__p loader__p--top"></i><i class="loader__p loader__p--bottom"></i>
+  <div class="loader__body">
+    <p class="loader__text" id="loader-text"></p>
+    <div class="loader__line"><i></i><i></i></div>
+  </div>
 </div>
 
 <div class="curtain" id="curtain" hidden aria-hidden="true">
@@ -226,9 +251,14 @@ button { font: inherit; color: inherit; }
    - url   : 눌렀을 때 이동할 주소. 넣으면 초록 불(가동 중)이 켜지고, 누르면 전환 화면 뒤에 그 주소로 이동한다.
              비워 두면 주황 불(준비 중)이고, 누르면 전환 화면에 "주소 준비 중"이 나왔다가 돌아온다.
    - tags  : 사용한 기술 스택 (타일 맨 아래 줄에 나온다)
-   - icon  : layers(쌓인 판) · box(상자) · gear(공정) · nodes(팀) 중 하나
+   - icon  : layers(쌓인 판) · box(상자) · factory(공장) · nodes(팀) 중 하나
    - draft : true 이면 DRAFT 표시가 붙는다 (설명을 아직 확정하지 않은 타일)
    ===================================================================== */
+/* 처음 열 때 로딩 화면에 뜨는 자기소개. 글자 수를 짝수로 맞춘다 (가운데에서 반으로 갈라지며 열린다).
+   지금: 공백 포함 14자, 공백 빼고 12자. LOADER_ACCENT 는 초록으로 강조할 낱말 */
+var LOADER_TEXT = '생각을 시스템으로 만듭니다';
+var LOADER_ACCENT = '시스템';
+
 var CATEGORIES = [
   { id: 'all', label: '전체' },
   { id: 'framework', label: '프레임워크' },
@@ -245,16 +275,16 @@ var PROJECTS = [
     url: ''
   },
   {
-    category: 'system', kind: 'WMS', icon: 'box', draft: true,
+    category: 'system', kind: 'WMS', icon: 'box',
     title: 'WMS 창고 관리',
-    desc: '입고, 출고, 재고를 관리하는 창고 관리 시스템. (설명을 채워 주세요)',
+    desc: '입고, 적치, 출고와 위치별 재고를 한 흐름으로 관리하는 창고 관리 시스템. 전산 재고와 실물 재고를 맞추는 데 초점을 둡니다.',
     tags: [],
     url: ''
   },
   {
-    category: 'system', kind: 'MES', icon: 'gear', draft: true,
+    category: 'system', kind: 'MES', icon: 'factory',
     title: 'MES 생산 관리',
-    desc: '생산계획부터 작업지시, 실적, 검사, LOT, 재고까지 이어지는 제조 실행 시스템. (설명을 채워 주세요)',
+    desc: '생산계획에서 작업지시, 실적, 검사, LOT, 재고까지 이어지는 제조 실행 시스템. 품목·BOM 기준정보와 LOT 추적을 운영합니다.',
     tags: [],
     url: ''
   },
@@ -285,7 +315,7 @@ var PROJECTS = [
 var ICONS = {
   layers: ['M24 6 42 15 24 24 6 15Z', 'M6 24l18 9 18-9', 'M6 33l18 9 18-9'],
   box:    ['M24 5 41 14v20L24 43 7 34V14Z', 'M7 14l17 9 17-9', 'M24 23v20'],
-  gear:   ['M24 17a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z', 'M24 5v7M24 36v7M5 24h7M36 24h7', 'M10.6 10.6l5 5M32.4 32.4l5 5M10.6 37.4l5-5M32.4 15.6l5-5'],
+  factory: ['M6 42V22l11 6v-6l11 6V8h8l2 34Z', 'M3 42h42', 'M12 35h4M21 35h4M30 35h4'],   /* 톱날 지붕 공장과 굴뚝 */
   nodes:  ['M24 5a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z', 'M9 31a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z', 'M39 31a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z', 'M21.5 14.3 11.5 31.7M26.5 14.3l10 17.4M14 36h20']
 };
 
@@ -472,10 +502,41 @@ var ICONS = {
   function show() { document.documentElement.classList.remove('is-prep'); }
   if (!motionOn) { show(); return; }
 
-  /* ----- 처음 열 때 한 번 ----- */
+  /* ----- 처음 열 때 한 번: 로딩 화면 → 본문의 등장 ----- */
   function start() {
-    show();
+    window.__pfStarted = true;
     dots();
+    loading(intro);
+  }
+
+  /* ----- 로딩 화면: 글자가 흐리게 솟아오르고, 선이 가운데에서 자라며 글자가 켜지고, 글자와 막이 반으로 갈라지며 열린다 ----- */
+  function loading(done) {
+    var root = document.documentElement;
+    var line = document.getElementById('loader-text'), bars = document.querySelectorAll('.loader__line i');
+    var from = LOADER_TEXT.indexOf(LOADER_ACCENT), to = from < 0 ? -1 : from + LOADER_ACCENT.length;
+    Array.prototype.forEach.call(LOADER_TEXT, function (ch, i) {
+      var s = el('span', i >= from && i < to ? 'is-accent' : null, ch === ' ' ? ' ' : ch);
+      line.appendChild(s);
+    });
+    var chars = Array.prototype.slice.call(line.children), half = Math.ceil(chars.length / 2);
+    var left = chars.slice(0, half), right = chars.slice(half);
+    root.classList.add('is-loading');
+    show();   /* 본문은 막 뒤에서 미리 자리를 잡는다 */
+    var tl = gsap.timeline({ onComplete: function () { root.classList.remove('is-loading'); } });
+    tl.from(chars, { yPercent: 115, duration: .7, ease: 'power4.out', stagger: { each: .045, from: 'center' } })
+      .to(bars, { scaleX: 1, duration: 1.3, ease: 'power2.inOut' }, .25)
+      .to(chars, { opacity: 1, duration: .45, ease: 'power1.out', stagger: { each: .1, from: 'center' } }, .35)
+      .to(left, { x: -60, opacity: 0, duration: .45, ease: 'power3.in', stagger: { each: .025, from: 'end' } }, '+=.2')
+      .to(right, { x: 60, opacity: 0, duration: .45, ease: 'power3.in', stagger: .025 }, '<')
+      .to(bars[0], { x: -60, opacity: 0, duration: .45, ease: 'power3.in' }, '<')
+      .to(bars[1], { x: 60, opacity: 0, duration: .45, ease: 'power3.in' }, '<')
+      .to('.loader__p--top', { yPercent: -100, duration: .85, ease: 'power4.inOut' }, '-=.1')
+      .to('.loader__p--bottom', { yPercent: 100, duration: .85, ease: 'power4.inOut' }, '<')
+      .call(done, null, '<+=.3');
+  }
+
+  /* ----- 로딩 화면이 열리면서: 본문의 등장 ----- */
+  function intro() {
     var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     tl.from('.top > *', { y: -16, opacity: 0, duration: .6, stagger: .08, clearProps: 'transform,opacity' });
 
