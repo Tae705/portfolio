@@ -46,6 +46,9 @@ img { display: block; max-width: 100%; height: auto; }
 .demo__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; background: var(--mint); color: var(--text); font-size: 13px; font-weight: 900; letter-spacing: .02em; text-decoration: none; }
 a.demo__btn:hover { background: var(--light); }
 .demo__text b { font-weight: 800; color: var(--light); }
+/* 두 번째 버튼(코드 보기): 테두리만 */
+.demo__btn--line { background: transparent; color: var(--light); box-shadow: inset 0 0 0 1px rgba(240,240,232,.5); }
+a.demo__btn--line:hover { background: var(--light); color: var(--text); }
 .demo--off .demo__btn { background: rgba(240,240,232,.14); color: rgba(240,240,232,.7); }
 .demo__text { flex: 1; min-width: 220px; font-size: 13px; line-height: 1.6; color: rgba(240,240,232,.8); }
 
@@ -100,6 +103,8 @@ a.demo__btn:hover { background: var(--light); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li { padding: 5px 10px; border: 1px solid var(--text); border-radius: 2px; font-size: 12px; font-weight: 700; }
+/* 본문 안의 코드 조각 */
+.sec__body code { padding: 1px 5px; border-radius: 3px; background: rgba(23,25,22,.07); font: 600 .86em/1.4 ui-monospace, Consolas, 'D2Coding', monospace; letter-spacing: 0; white-space: nowrap; }
 .note { padding: 14px 16px; border-left: 4px solid var(--text); background: rgba(255,255,255,.48); font-size: 14px; max-width: 48em; }
 
 /* ----- 맨 아래 ----- */

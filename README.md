@@ -2,8 +2,8 @@
 
 포트폴리오 홈페이지. `index.html` 을 브라우저로 열면 된다 (빌드 없음).
 
-- 프로젝트 목록은 `index.html` 아래쪽의 `PROJECTS` 에서 고친다. `url` 을 넣으면 목차의 줄을 누를 때 화면 전환 뒤에 그 주소로 이동한다 (지금은 소개 페이지 2개와 팀 프로젝트의 GitHub 저장소 3개). `demo` 에 시연 서버 주소를 넣으면 연두 불(가동 중)이 켜진다 (지금은 POTAEFRAMEWORK 와 WMS · MES 통합 두 줄에 https://potaeframework-demo.onrender.com/ 이 들어 있다).
-- 프로젝트 소개 페이지는 `projects/` 에 있다: `potaeframework.html`, `wms-mes.html`, 공통 모양 `project.css`, 화면 캡처 `img/`. 캡처는 시험용 서버(메모리 DB, 시연 데이터)에서 1280×800 으로 찍었다. 각 페이지의 `.demo` 부분에 시연 서버(Render 무료 서버, potaeframework 저장소의 `render.yaml`)로 가는 "직접 써 보기" 버튼이 있다. 서버를 내리면 `.demo--off` 를 붙이고 링크를 글자로 바꾼다.
+- 프로젝트 목록은 `index.html` 아래쪽의 `PROJECTS` 에서 고친다. `url` 을 넣으면 목차의 줄을 누를 때 화면 전환 뒤에 그 주소로 이동한다 (지금은 소개 페이지 3개와 팀 프로젝트의 GitHub 저장소 2개). `demo` 에 시연 서버 주소를 넣으면 연두 불(가동 중)이 켜진다 (지금은 POTAEFRAMEWORK 와 WMS · MES 통합 두 줄에 https://potaeframework-demo.onrender.com/ , HRBANK 줄에 https://hrbank-ex0z.onrender.com/departments 가 들어 있다).
+- 프로젝트 소개 페이지는 `projects/` 에 있다: `potaeframework.html`, `wms-mes.html`, `hrbank.html`, 공통 모양 `project.css`, 화면 캡처 `img/`. 캡처는 시험용 서버(메모리 DB, 시연 데이터)에서 1280×800 으로 찍었다. HRBANK 캡처(`img/hb-*.png`)는 HRBANK 저장소 `feat/vue3-frontend` 브랜치의 `docs/images` 에 있는 것을 그대로 가져왔다 (1440 폭, 예시 데이터). 각 페이지의 `.demo` 부분에 시연 서버(Render 무료 서버, potaeframework 저장소의 `render.yaml`)로 가는 "직접 써 보기" 버튼이 있다. 서버를 내리면 `.demo--off` 를 붙이고 링크를 글자로 바꾼다.
 - 디자인 (2026-12-07 변경): 밝은 바탕에 검은 글자와 연두색 강조. 왼쪽은 소개와 프로젝트 목차, 오른쪽은 가리킨 프로젝트를 보여 주는 검은 상자(무대)이고, 화면은 아래로 스크롤된다. 폭 820px 이하에서는 무대가 위, 소개와 목차가 아래로 쌓인다.
 - `index.html` 의 스타일은 예전 규칙(짙은 초록 디자인) 뒤에 새 디자인 규칙을 덧붙여 덮어쓴 상태다. 색·글자 크기를 고칠 때는 `BRUTALIST EDITORIAL` 주석 아래쪽을 고친다. 맨 끝의 "적용하면서 고친 것" 은 받은 디자인 파일을 붙이면서 화면 크기별로 어긋난 곳을 바로잡은 줄이다.
 
