@@ -383,6 +383,9 @@ body { background:var(--bg); color:var(--text); font-size:15px; overflow-x:hidde
 @media (min-width:821px) { :root { --t-hero:clamp(48px, calc(6.4vw - 2px), 112px); } }
 :focus-visible { outline-color:var(--text); border-radius:2px; }
 .intro__lead { display:block; }
+/* 볼 곳(소개 페이지·코드 저장소)이 있는 줄의 상태 표시: 준비 중(주황)·가동 중(연두)과 구분되는 중립색 */
+.state.is-link { background:rgba(23,25,22,.08); color:var(--text); }
+.stage .state.is-link { background:rgba(240,240,232,.14); color:#F0F0E8; }
 @media (min-width:1101px) { .stage__art { grid-template-rows:minmax(0,1fr); } .art { width:auto; height:100%; max-width:100%; } }
 </style>
 </head>
@@ -458,8 +461,12 @@ body { background:var(--bg); color:var(--text); font-size:15px; overflow-x:hidde
 <script>
 /* =====================================================================
    프로젝트 목록. 여기만 고치면 화면이 바뀐다.
-   - url   : 눌렀을 때 이동할 주소. 넣으면 초록 불(가동 중)이 켜지고, 누르면 전환 화면 뒤에 그 주소로 이동한다.
+   - url   : 눌렀을 때 이동할 주소 (소개 페이지나 코드 저장소). 누르면 전환 화면 뒤에 그 주소로 이동한다.
              비워 두면 주황 불(준비 중)이고, 누르면 전환 화면에 "주소 준비 중"이 나왔다가 돌아온다.
+   - link  : url 이 있을 때 상태 자리에 보일 이름 (소개 보기, 코드 보기)
+   - go    : url 이 있을 때 안내 문구에 넣을 말 ("소개 페이지로" 이동합니다)
+   - demo  : 직접 써 볼 수 있는 시연 서버의 주소. 넣으면 연두 불(가동 중)이 켜지고 "가동 중" 숫자에 들어간다.
+             지금은 표시만 바꾼다 (시연 서버로 가는 버튼은 소개 페이지 안에 둔다)
    - tags  : 사용한 기술 스택 (무대의 설명 아래 줄에 나온다)
    - icon  : layers(쌓인 판) · box(상자) · factory(공장) · nodes(팀) 중 하나
    ===================================================================== */
@@ -480,37 +487,37 @@ var PROJECTS = [
   {
     category: 'framework', kind: 'Framework', icon: 'layers',
     title: 'POTAEFRAMEWORK',
-    desc: '업무 시스템용 공통 UI·권한 프레임워크. 화면 부품 10개와 서버 규칙을 한 세트로 정했습니다.',
+    desc: '업무 시스템용 공통 UI·권한 프레임워크. 화면 부품 16종과 서버 규칙을 한 세트로 정했습니다.',
     tags: ['Vue 3', 'Java 21', 'Spring Boot 4', 'MyBatis'],
-    url: ''
+    url: 'projects/potaeframework.html', link: '소개 보기', go: '소개 페이지로', demo: ''
   },
   {
     category: 'system', kind: 'WMS · MES', icon: 'factory',
     title: 'WMS · MES 통합',
     desc: '기준정보(품목·거래처·창고·BOM)부터 입고, 재고, 생산계획, 작업지시, 작업실적까지 한 흐름으로 이어지는 창고·생산 통합 시스템. 실적을 등록하면 부품 재고가 선입선출로 차감되고 완제품이 입고됩니다.',
     tags: ['POTAEFRAMEWORK', 'Vue 3', 'Spring Boot 4', 'MyBatis', 'PostgreSQL'],
-    url: ''
+    url: 'projects/wms-mes.html', link: '소개 보기', go: '소개 페이지로', demo: ''
   },
   {
     category: 'team', kind: 'Team · 고급', icon: 'nodes',
     title: 'L.project',
     desc: '검색 엔진과 여러 컨테이너로 구성한 서비스. 5명, 내 커밋 89건.',
     tags: ['Java', 'Spring', 'Docker', 'nginx', 'Elasticsearch'],
-    url: ''
+    url: 'https://github.com/Tae705/L.project', link: '코드 보기', go: 'GitHub 저장소로'
   },
   {
     category: 'team', kind: 'Team · 중급', icon: 'nodes',
     title: 'M.project',
     desc: '컨테이너 배포와 모니터링 구성을 포함한 서비스. 4명, 내 커밋 43건.',
     tags: ['Java', 'Spring', 'Docker', 'Prometheus', 'Loki'],
-    url: ''
+    url: 'https://github.com/Tae705/M.project', link: '코드 보기', go: 'GitHub 저장소로'
   },
   {
     category: 'team', kind: 'Team · 초급', icon: 'nodes',
     title: 'F.project',
     desc: 'Spring 과 관계형 DB 로 만든 첫 팀 작업. 6명, 내 커밋 32건.',
     tags: ['Java', 'Spring', 'Gradle'],
-    url: ''
+    url: 'https://github.com/Tae705/F.project', link: '코드 보기', go: 'GitHub 저장소로'
   }
 ];
 
@@ -544,7 +551,9 @@ var ICONS = {
     return n;
   }
   function two(n) { return (n < 10 ? '0' : '') + n; }
-  function stateText(live) { return live ? '가동 중' : '준비 중'; }
+  /* 상태: 시연 서버(demo)가 있으면 가동 중, 볼 곳(url)만 있으면 그 이름(link), 둘 다 없으면 준비 중 */
+  function stateText(p) { return p.demo ? '가동 중' : p.url ? (p.link || '보기') : '준비 중'; }
+  function stateClass(p) { return 'state' + (p.demo ? ' is-on' : p.url ? ' is-link' : ''); }
 
   /* 무대의 큰 그림: 옅은 원 + 도는 점선 두 겹 + 선 그림 (계속 도는 움직임은 CSS) */
   function art(name) {
@@ -573,12 +582,12 @@ var ICONS = {
     var live = !!p.url, no = PROJECTS.indexOf(p) + 1;
     st.no.textContent = two(no);
     st.kind.textContent = p.kind;
-    st.state.className = 'state' + (live ? ' is-on' : '');
-    st.state.lastElementChild.textContent = stateText(live);
+    st.state.className = stateClass(p);
+    st.state.lastElementChild.textContent = stateText(p);
     st.desc.textContent = p.desc;
     st.tags.textContent = (p.tags || []).join(' · ');
     st.tags.hidden = !(p.tags && p.tags.length);
-    st.hint.textContent = live ? '줄을 누르면 이 프로젝트로 이동합니다 →' : '주소를 준비하고 있습니다';
+    st.hint.textContent = live ? '줄을 누르면 ' + (p.go || '이 프로젝트로') + ' 이동합니다 →' : '주소를 준비하고 있습니다';
     var pic = art(p.icon);
     st.art.textContent = ''; st.art.appendChild(pic);
     if (!animate || !motionOn) return;
@@ -596,7 +605,7 @@ var ICONS = {
     /* 주소가 있으면 진짜 링크(새 탭으로 열기·주소 복사가 그대로 된다), 없으면 버튼 */
     var a = el(live ? 'a' : 'button', 'row');
     if (live) a.href = p.url; else a.type = 'button';
-    a.setAttribute('aria-label', p.title + ' · ' + p.kind + ' · ' + stateText(live) + (live ? ' · 이동' : ''));
+    a.setAttribute('aria-label', p.title + ' · ' + p.kind + ' · ' + stateText(p) + (live ? ' · 이동' : ''));
     a.appendChild(el('span', 'row__no', two(no)));
     var main = el('span', 'row__main');
     var title = el('span', 'row__title', p.title);
@@ -604,8 +613,8 @@ var ICONS = {
     main.appendChild(el('span', 'row__sub', p.desc));
     a.appendChild(main);
     a.appendChild(el('span', 'row__kind', p.kind));
-    var state = el('span', 'state' + (live ? ' is-on' : ''));
-    state.appendChild(el('i')); state.appendChild(el('span', null, stateText(live)));
+    var state = el('span', stateClass(p));
+    state.appendChild(el('i')); state.appendChild(el('span', null, stateText(p)));
     a.appendChild(state);
     a.appendChild(el('span', 'row__arrow', '→'));
     li.appendChild(a);
@@ -660,7 +669,7 @@ var ICONS = {
     var bar = document.getElementById('curtain-bar');
     document.getElementById('curtain-no').textContent = two(no) + ' / ' + two(PROJECTS.length) + '  ' + p.kind.toUpperCase();
     document.getElementById('curtain-title').textContent = p.title;
-    document.getElementById('curtain-sub').textContent = live ? '이동합니다' : '주소 준비 중입니다';
+    document.getElementById('curtain-sub').textContent = live ? (p.go || '이 프로젝트로') + ' 이동합니다' : '주소 준비 중입니다';
     curtain.hidden = false;
 
     /* 화면보다 긴 이름은 화면 너비에 맞게 줄인다 */
@@ -723,7 +732,7 @@ var ICONS = {
   });
 
   /* 숫자는 목록에서 센다 (직접 적지 않는다) */
-  var total = PROJECTS.length, liveCount = PROJECTS.filter(function (p) { return !!p.url; }).length;
+  var total = PROJECTS.length, liveCount = PROJECTS.filter(function (p) { return !!p.demo; }).length;
   document.getElementById('fact-total').textContent = two(total);
   document.getElementById('fact-live').textContent = two(liveCount);
 

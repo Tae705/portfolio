@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POTAEFRAMEWORK · 최태훈 포트폴리오</title>
+<meta name="description" content="업무 시스템용 공통 UI 부품·권한 프레임워크. 화면 부품 16종, 직접 만든 그리드, 메뉴·버튼 권한, 다국어와 공통 코드.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">최태훈</a>
+    <a class="ghost" href="../index.html">← 프로젝트 목록</a>
+  </header>
+
+  <section class="hero">
+    <span class="chip">PROJECT 01 / FRAMEWORK</span>
+    <h1>POTAEFRAMEWORK</h1>
+    <p class="hero__lead">업무 시스템용 <b>공통 UI 부품·권한 프레임워크</b>입니다. 어떤 화면을 만들어도 버튼, 입력창, 창(모달), 표(그리드)가 같은 모양과 같은 동작을 갖도록 표준을 정하고, 로그인·메뉴·권한·다국어 같은 공통 기능을 서버와 한 세트로 묶었습니다.</p>
+    <dl class="facts">
+      <div class="fact"><dt>기간</dt><dd>2026.12 ~ 진행 중</dd></div>
+      <div class="fact"><dt>형태</dt><dd>개인 프로젝트</dd></div>
+      <div class="fact"><dt>화면 부품</dt><dd>16종</dd></div>
+      <div class="fact"><dt>언어</dt><dd>한국어 · 영어 · 중국어</dd></div>
+    </dl>
+    <div class="demo demo--off">
+      <span class="demo__btn">직접 써 보기 · 준비 중</span>
+      <p class="demo__text">누구나 들어와 눌러 볼 수 있는 시연 서버를 준비하고 있습니다. 그동안은 아래의 실제 화면 캡처로 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="이 페이지의 차례">
+    <a href="#structure"><b>01</b>구조</a>
+    <a href="#parts"><b>02</b>화면 부품과 그리드</a>
+    <a href="#auth"><b>03</b>권한</a>
+    <a href="#i18n"><b>04</b>다국어 · 공통 코드</a>
+    <a href="#menu"><b>05</b>메뉴</a>
+    <a href="#common"><b>06</b>공통 기능</a>
+    <a href="#rules"><b>07</b>지킨 원칙</a>
+    <a href="#stack"><b>08</b>기술</a>
+  </nav>
+
+  <section class="sec" id="structure">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2>구조</h2>
+      <p class="sec__sum">화면 부품, 공통 서버, 데이터베이스가 한 세트입니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="layers">
+        <div class="flow">
+          <div class="flow__box"><span class="flow__tag">화면</span><span class="flow__name">화면 부품 16종</span><span class="flow__desc">버튼 · 입력창 · 선택창 · 날짜 · 검색 팝업 · 창 · 알림 · 그리드 …</span></div>
+          <div class="flow__box"><span class="flow__tag">화면</span><span class="flow__name">배치 틀과 기준값</span><span class="flow__desc">색 · 글자 크기 · 간격 · 높이를 CSS 변수로 정해 모든 화면이 같이 쓴다</span></div>
+          <div class="flow__box"><span class="flow__tag">화면</span><span class="flow__name">도우미</span><span class="flow__desc">다국어 · 공통 코드 · 서버 호출(파일 올리기·내려받기 포함)</span></div>
+        </div>
+        <div class="layers__down" aria-hidden="true">↓ 요청마다 로그인과 권한을 확인 ↓</div>
+        <div class="flow">
+          <div class="flow__box flow__box--dark"><span class="flow__tag">서버 · SPRING BOOT</span><span class="flow__name">프레임워크 묶음</span><span class="flow__desc">로그인, 사용자·그룹, 메뉴·버튼 권한, 공통 코드, 다국어, 변경 이력, 엑셀, 공통 응답·오류 처리</span></div>
+          <div class="flow__box flow__box--mint"><span class="flow__tag">서버</span><span class="flow__name">업무 묶음</span><span class="flow__desc">프레임워크 위에 얹는 업무 시스템. 지금은 기준정보(AMS) · 창고(WMS) · 생산(MES)</span></div>
+        </div>
+        <div class="layers__down" aria-hidden="true">↓</div>
+        <div class="flow">
+          <div class="flow__box"><span class="flow__tag">데이터베이스 · POSTGRESQL</span><span class="flow__name">묶음마다 따로 쓰는 구역(스키마)</span><span class="flow__desc">표 구조와 기본 데이터는 변경 파일로 관리한다. 서버를 켜면 아직 적용되지 않은 변경만 순서대로 적용된다</span></div>
+        </div>
+      </div>
+      <p>업무 묶음은 자기 화면과 표만 갖고, 사용자·권한·메뉴·다국어는 프레임워크의 것을 같이 씁니다. 이 프레임워크 위에 만든 시스템이 <a href="wms-mes.html"><b>WMS · MES 통합</b></a>입니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="parts">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2>화면 부품과 그리드</h2>
+      <p class="sec__sum">모든 화면이 같은 부품으로 만들어집니다.</p>
+    </div>
+    <div class="sec__body">
+      <figure class="shot">
+        <a href="img/fw-users.png"><img src="img/fw-users.png" width="1280" height="800" alt="사용자 관리 화면. 위에 조회 조건, 아래에 버튼 줄과 사용자 목록 표가 있다" loading="lazy"></a>
+        <figcaption><b>사용자 관리.</b> 조회 조건 · 버튼 줄 · 표의 배치가 모든 목록 화면에서 같습니다. 버튼은 자기가 작동하는 영역 바로 위에, 주요 버튼은 맨 오른쪽에 둡니다.</figcaption>
+      </figure>
+      <ul class="list">
+        <li><b>부품 16종</b>: 버튼, 입력창, 선택창, 체크박스, 라디오 버튼, 여러 줄 입력칸, 날짜 선택, 검색 팝업, 화면 안 탭, 배지, 창(모달), 알림, 구분선, 푸터, 엑셀 올리기 창, 그리드.</li>
+        <li><b>직접 만든 그리드</b>: 외부 그리드 제품을 쓰지 않고 만들었습니다. 화면에 보이는 줄만 그려서 줄이 아주 많아도 표 안에서 부드럽게 스크롤됩니다.</li>
+        <li>그리드 기능: 정렬 · 필터 · 묶어 보기, 열 숨기기와 너비 조절, 칸에서 바로 고치기와 되돌리기(Ctrl+Z), 여러 칸 복사 · 붙여넣기, 방향키 이동, 우클릭 메뉴, 엑셀 내려받기, 서버에서 한 쪽씩 받아 오기.</li>
+        <li>오류 문구는 미리 비워 둔 자리에 표시해서, 오류가 나도 다른 칸이 밀리지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="auth">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2>권한</h2>
+      <p class="sec__sum">메뉴 권한과 버튼 권한, 두 단계입니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/fw-group-menus.png"><img src="img/fw-group-menus.png" width="1280" height="800" alt="그룹별 메뉴 권한 화면. 왼쪽에서 그룹을 고르면 오른쪽에 메뉴마다 조회와 변경 체크박스가 나온다" loading="lazy"></a>
+          <figcaption><b>그룹별 메뉴 권한.</b> 그룹을 고르고 메뉴마다 조회 · 변경을 줍니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/fw-group-buttons.png"><img src="img/fw-group-buttons.png" width="1280" height="800" alt="그룹별 버튼 권한 화면. 화면마다 등록, 수정, 삭제 같은 버튼을 쓸 수 있는지 체크한다" loading="lazy"></a>
+          <figcaption><b>그룹별 버튼 권한.</b> 같은 화면 안에서도 버튼마다 쓸 수 있는 사람을 나눕니다.</figcaption>
+        </figure>
+      </div>
+      <ul class="list">
+        <li><b>메뉴 권한</b>: 사용자 그룹마다 화면을 볼 수 있는지(조회), 바꿀 수 있는지(변경)를 정합니다.</li>
+        <li><b>버튼 권한</b>: 확정 · 취소 · 비밀번호 초기화처럼 영향이 큰 버튼은 변경 권한에 더해 버튼 권한이 있어야 합니다. 그룹 단위로 주고, 사람 단위로 더 줄 수 있습니다.</li>
+        <li><b>권한 판단은 서버가 합니다.</b> 화면은 서버가 준 메뉴만 그리고 버튼을 숨길 뿐이고, 실제 차단은 서버가 요청마다 합니다. 화면을 우회해 요청을 보내도 막힙니다.</li>
+        <li>어떤 버튼을 누가 쓸 수 있는지 거꾸로 찾아보는 화면(버튼별 권한 조회)이 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="i18n">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2>다국어 · 공통 코드</h2>
+      <p class="sec__sum">화면의 글자와 선택지를 코드에 직접 적지 않습니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/fw-users-en.png"><img src="img/fw-users-en.png" width="1280" height="800" alt="영어로 바꾼 사용자 관리 화면" loading="lazy"></a>
+          <figcaption><b>영어.</b> 같은 화면을 언어만 바꾼 모습입니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/fw-users-zh.png"><img src="img/fw-users-zh.png" width="1280" height="800" alt="중국어로 바꾼 사용자 관리 화면" loading="lazy"></a>
+          <figcaption><b>중국어.</b> 메뉴, 버튼, 표의 열 이름, 상태 배지까지 바뀝니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/fw-i18n.png"><img src="img/fw-i18n.png" width="1280" height="800" alt="다국어 관리 화면. 문구마다 한국어, 영어, 중국어 칸이 있다" loading="lazy"></a>
+          <figcaption><b>다국어 관리.</b> 문구를 화면에서 등록하고 고칩니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/fw-codes.png"><img src="img/fw-codes.png" width="1280" height="800" alt="공통 코드 관리 화면. 왼쪽에서 코드 그룹을 고르면 오른쪽에 그 그룹의 코드가 나온다" loading="lazy"></a>
+          <figcaption><b>공통 코드 관리.</b> 선택창의 선택지와 배지의 이름 · 색이 여기서 나옵니다.</figcaption>
+        </figure>
+      </div>
+      <ul class="list">
+        <li>화면 글자는 <b>다국어 키</b>로, 선택지는 <b>공통 코드</b>로 데이터베이스에 등록해서 씁니다. 문구나 선택지를 바꿀 때 프로그램을 고치지 않습니다.</li>
+        <li>서버의 오류 문구도 다국어 키로 관리하고, 요청한 사람의 언어로 번역해서 내려 줍니다.</li>
+        <li>엑셀로 내려받을 때 열 이름과 코드 이름도 사용자의 언어로 나옵니다.</li>
+        <li>화면을 열어 둔 사이에 문구 · 코드 · 메뉴가 바뀌면, 상단의 새로고침 아이콘으로 입력하던 내용을 잃지 않고 새로 받습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2>메뉴</h2>
+      <p class="sec__sum">탭 → 묶음 → 화면, 3단계입니다.</p>
+    </div>
+    <div class="sec__body">
+      <figure class="shot">
+        <a href="img/fw-menus.png"><img src="img/fw-menus.png" width="1280" height="800" alt="메뉴 관리 화면. 탭, 묶음, 화면이 들여쓰기로 구분된 표" loading="lazy"></a>
+        <figcaption><b>메뉴 관리.</b> 맨 위 탭, 왼쪽 메뉴의 묶음, 그 안의 화면을 한 표에서 관리합니다.</figcaption>
+      </figure>
+      <ul class="list">
+        <li>화면 맨 위의 탭이 가장 큰 단계이고(프레임워크 · AMS · WMS · MES), 탭을 누르면 왼쪽에 그 탭의 메뉴가 나옵니다.</li>
+        <li>탭과 묶음은 그 안에 볼 수 있는 화면이 하나라도 있는 사용자에게만 보입니다.</li>
+        <li>탭과 묶음은 메뉴 관리 화면에서 더 만들 수 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="common">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2>공통 기능</h2>
+      <p class="sec__sum">화면마다 다시 만들지 않도록 한 번만 만들어 둔 것들입니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>기능</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>엑셀 내려받기 · 올리기</td><td>화면마다 열 목록만 정의하면 내려받기 · 양식 · 올리기가 함께 생깁니다. 올린 파일에 오류가 한 건이라도 있으면 아무것도 저장하지 않고, 어느 줄 어느 열이 왜 틀렸는지 목록으로 보여 줍니다.</td></tr>
+            <tr><td>변경 이력</td><td>사용자 · 그룹 · 메뉴 · 공통 코드 · 다국어를 등록 · 수정 · 삭제할 때마다 누가 언제 무엇을 바꿨는지 남깁니다.</td></tr>
+            <tr><td>공통 응답 · 오류 처리</td><td>모든 요청이 같은 형식으로 답하고, 오류는 종류별 코드와 번역된 문구로 내려갑니다.</td></tr>
+            <tr><td>로그인 · 계정</td><td>로그인, 비밀번호 변경과 초기화, 계정 상태(신규 · 사용 · 잠금) 표시, 내 정보 화면.</td></tr>
+            <tr><td>변경 파일 방식</td><td>데이터베이스의 표 구조와 기본 데이터를 번호가 붙은 파일로 관리합니다. 묶음마다 따로 번호를 세고, 서버를 켤 때 빠진 것만 적용됩니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rules">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2>지킨 원칙</h2>
+      <p class="sec__sum">업무 화면을 오래 쓰는 사람을 기준으로 정했습니다.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="list">
+        <li><b>한 화면에 많은 정보</b>: 기본 글자 13px, 버튼과 입력창 높이 30px, 표 한 줄 32px.</li>
+        <li><b>화면 자체에는 스크롤이 생기지 않습니다.</b> 줄이 넘치면 표 안에서만 스크롤하고, 한 화면에 넣을 것이 많아지면 메뉴와 화면을 나눕니다.</li>
+        <li><b>간격은 정해 둔 값만</b> 씁니다. 가까운 관계일수록 간격이 좁습니다(라벨과 입력창 4px, 버튼과 버튼 6px, 영역과 영역 24px).</li>
+        <li><b>색만으로 구분하지 않습니다.</b> 상태 배지에는 기호와 글자를 함께 씁니다.</li>
+        <li><b>직접 적어 넣지 않습니다.</b> 화면 글자는 다국어 키, 선택지는 공통 코드, 데이터베이스 질의문은 따로 둔 파일에서 관리합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="sec__head">
+      <span class="sec__no">08</span>
+      <h2>기술</h2>
+    </div>
+    <div class="sec__body">
+      <ul class="tags">
+        <li>Vue 3</li><li>JavaScript</li><li>CSS 변수</li><li>Java 21</li><li>Spring Boot 4</li><li>MyBatis (XML 매퍼)</li><li>PostgreSQL</li><li>Flyway</li><li>Gradle</li>
+      </ul>
+      <p class="note">화면은 빌드 과정 없이 브라우저가 바로 읽는 파일로 되어 있습니다. 서버는 데이터베이스를 설치하지 않고도 메모리 데이터베이스로 바로 켜 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>최태훈 포트폴리오 · 화면 캡처는 시연용 가상 데이터입니다.</span>
+    <nav class="foot__nav" aria-label="다른 페이지">
+      <a class="ghost" href="../index.html">← 프로젝트 목록</a>
+      <a class="ghost" href="wms-mes.html">다음: WMS · MES 통합 →</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

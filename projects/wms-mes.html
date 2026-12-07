@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WMS · MES 통합 · 최태훈 포트폴리오</title>
+<meta name="description" content="기준정보부터 입고, 재고, 생산계획, 작업지시, 작업실적까지 한 흐름으로 이어지는 창고·생산 통합 시스템.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">최태훈</a>
+    <a class="ghost" href="../index.html">← 프로젝트 목록</a>
+  </header>
+
+  <section class="hero">
+    <span class="chip">PROJECT 02 / WMS · MES</span>
+    <h1>WMS · MES 통합</h1>
+    <p class="hero__lead">기준정보부터 입고, 재고, 생산계획, 작업지시, 작업실적까지 <b>한 흐름으로 이어지는 창고·생산 통합 시스템</b>입니다. 창고와 생산이 같은 재고 장부를 쓰기 때문에, 생산 실적을 등록하면 부품 재고가 먼저 들어온 것부터 빠지고 완제품이 입고됩니다. <a href="potaeframework.html">POTAEFRAMEWORK</a> 위에 만들었습니다.</p>
+    <dl class="facts">
+      <div class="fact"><dt>기간</dt><dd>2026.12 ~ 진행 중</dd></div>
+      <div class="fact"><dt>형태</dt><dd>개인 프로젝트</dd></div>
+      <div class="fact"><dt>화면</dt><dd>11개</dd></div>
+      <div class="fact"><dt>바탕</dt><dd>POTAEFRAMEWORK</dd></div>
+    </dl>
+    <div class="demo demo--off">
+      <span class="demo__btn">직접 써 보기 · 준비 중</span>
+      <p class="demo__text">누구나 들어와 눌러 볼 수 있는 시연 서버를 준비하고 있습니다. 그동안은 아래의 실제 화면 캡처로 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="이 페이지의 차례">
+    <a href="#flow"><b>01</b>흐름</a>
+    <a href="#master"><b>02</b>기준정보</a>
+    <a href="#receipt"><b>03</b>입고</a>
+    <a href="#stock"><b>04</b>재고</a>
+    <a href="#plan"><b>05</b>생산계획</a>
+    <a href="#order"><b>06</b>작업지시</a>
+    <a href="#result"><b>07</b>작업실적</a>
+    <a href="#safe"><b>08</b>숫자가 어긋나지 않게</a>
+    <a href="#next"><b>09</b>범위와 기술</a>
+  </nav>
+
+  <section class="sec" id="flow">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2>흐름</h2>
+      <p class="sec__sum">세 영역이 하나의 재고 장부로 이어집니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="flow">
+        <div class="flow__box"><span class="flow__tag">AMS · 기준정보</span><span class="flow__name">품목 · 거래처 · 창고 · BOM</span><span class="flow__desc">창고와 생산이 같이 쓰는 데이터</span></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__box"><span class="flow__tag">WMS · 창고</span><span class="flow__name">입고 등록</span><span class="flow__desc">확정하면 재고가 늘어난다</span></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__box flow__box--dark"><span class="flow__tag">WMS · 창고</span><span class="flow__name">재고 원장</span><span class="flow__desc">재고가 바뀐 기록 전부. 현재 재고는 이 기록의 합계</span></div>
+      </div>
+      <div class="flow">
+        <div class="flow__box"><span class="flow__tag">MES · 생산</span><span class="flow__name">생산계획</span><span class="flow__desc">화면 등록 또는 엑셀로 한꺼번에</span></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__box"><span class="flow__tag">MES · 생산</span><span class="flow__name">작업지시</span><span class="flow__desc">계획을 실제 작업으로 내린다</span></div>
+        <span class="flow__arrow" aria-hidden="true">→</span>
+        <div class="flow__box flow__box--mint"><span class="flow__tag">MES · 생산</span><span class="flow__name">작업실적</span><span class="flow__desc">양품은 재고 원장에 +, 쓴 부품은 −</span></div>
+      </div>
+      <p>계획을 올리는 것만으로는 재고가 바뀌지 않습니다. 재고는 <b>입고를 확정할 때</b>와 <b>작업실적을 등록할 때</b>만 바뀌고, 그 기록은 모두 재고 원장 한 곳에 남습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="master">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2>기준정보</h2>
+      <p class="sec__sum">품목, 거래처, 창고, BOM(부품 구성표).</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/wm-items.png"><img src="img/wm-items.png" width="1280" height="800" alt="품목 관리 화면. 품목 코드, 이름, 유형, 규격, 단위, 안전 재고가 표로 나온다" loading="lazy"></a>
+          <figcaption><b>품목 관리.</b> 엑셀로 내려받아 고친 뒤 그대로 다시 올릴 수 있습니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/wm-bom.png"><img src="img/wm-bom.png" width="1280" height="800" alt="BOM 관리 화면. 왼쪽에서 품목을 고르면 오른쪽에 그 품목을 만드는 데 드는 하위 품목과 소요량이 나온다" loading="lazy"></a>
+          <figcaption><b>BOM 관리.</b> 품목 하나를 만드는 데 드는 하위 품목과 소요량.</figcaption>
+        </figure>
+      </div>
+      <ul class="list">
+        <li>BOM 한 줄은 "상위 품목 몇 개에 하위 품목이 몇 개 드는지"입니다. <b>필요량 = 생산 수량 × 분자 ÷ 분모</b>로 계산해서, 10개에 3개가 드는 부품도 정확히 적을 수 있습니다.</li>
+        <li>줄마다 적용 기간이 있습니다. 부품이 바뀌면 앞 줄에 종료일을 넣고 새 줄을 등록하며, 같은 품목의 줄끼리는 기간이 겹칠 수 없습니다.</li>
+        <li>자기 자신을 하위 품목으로 넣거나 돌고 도는 구조(A 아래 B, B 아래 다시 A)는 서버가 막습니다.</li>
+        <li>입고 · 재고 · BOM에서 쓰고 있는 품목과 거래처, 창고는 지울 수 없습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="receipt">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2>입고</h2>
+      <p class="sec__sum">작성 중 → 확정 → 취소.</p>
+    </div>
+    <div class="sec__body">
+      <figure class="shot">
+        <a href="img/wm-receipts.png"><img src="img/wm-receipts.png" width="1280" height="800" alt="입고 등록 화면. 왼쪽에 입고 전표 목록, 오른쪽에 고른 전표의 품목 줄이 나온다" loading="lazy"></a>
+        <figcaption><b>입고 등록.</b> 왼쪽에서 전표를 고르면 오른쪽에 품목 줄이 나옵니다.</figcaption>
+      </figure>
+      <ul class="list">
+        <li><b>작성 중</b>에는 전표와 품목 줄을 고치고 지울 수 있고, 재고에는 아직 들어가지 않습니다.</li>
+        <li><b>확정</b>하면 품목 줄이 재고 원장에 +로 적히고, 그 뒤로는 고치거나 지울 수 없습니다.</li>
+        <li><b>취소</b>는 확정을 되돌립니다. 원장에 − 줄이 더해집니다. 그 재고를 이미 써서 모자라면 취소할 수 없습니다.</li>
+        <li>확정과 취소는 변경 권한에 더해 버튼 권한이 있어야 합니다.</li>
+        <li>입고 번호는 서버가 만듭니다(만든 날 + 순번). 지운 전표의 번호는 다시 쓰지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="stock">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2>재고</h2>
+      <p class="sec__sum">현재 재고를 따로 저장하지 않습니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/wm-stock.png"><img src="img/wm-stock.png" width="1280" height="800" alt="재고 현황 화면. 품목, 창고, LOT 번호마다 지금 있는 수량이 나온다" loading="lazy"></a>
+          <figcaption><b>재고 현황.</b> 품목 + 창고 + LOT마다 지금 있는 수량.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/wm-ledger.png"><img src="img/wm-ledger.png" width="1280" height="800" alt="재고 원장 화면. 날짜, 품목, 창고, LOT, 변동 수량, 사유, 전표 번호가 한 줄씩 나온다" loading="lazy"></a>
+          <figcaption><b>재고 원장.</b> 입고 · 생산 입고 · 생산 투입이 사유와 전표 번호와 함께 남습니다.</figcaption>
+        </figure>
+      </div>
+      <ol class="list">
+        <li>재고가 바뀌는 일은 모두 <b>재고 원장</b>에 한 줄씩 남깁니다. +는 늘어남, −는 줄어듦.</li>
+        <li>원장의 줄은 <b>고치거나 지우지 않습니다.</b> 취소도 반대 부호의 줄을 추가합니다.</li>
+        <li><b>현재 재고는 원장의 합계</b>입니다. 따로 저장한 숫자가 없어서 장부와 현재 재고가 어긋날 수 없습니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="plan">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2>생산계획</h2>
+      <p class="sec__sum">한 건씩 등록하거나 엑셀로 한꺼번에 올립니다.</p>
+    </div>
+    <div class="sec__body">
+      <figure class="shot">
+        <a href="img/wm-plans.png"><img src="img/wm-plans.png" width="1280" height="800" alt="생산계획 화면. 계획일, 라인, 품목, 수량, 구분, BOM 유무, 상태가 표로 나온다" loading="lazy"></a>
+        <figcaption><b>생산계획.</b> 어느 날, 어느 라인에서, 어떤 품목을 몇 개 만들지.</figcaption>
+      </figure>
+      <ul class="list">
+        <li>계획 한 줄은 날짜 + 라인 + 품목 + 수량입니다. 같은 날짜 · 라인 · 품목의 계획은 하나만 둘 수 있습니다.</li>
+        <li>엑셀로 올릴 때 이미 있는 계획이면 수량을 바꾸고, 없으면 새로 등록합니다. 그래서 <b>같은 파일을 두 번 올려도 계획이 두 번 생기지 않습니다.</b></li>
+        <li><b>오류가 한 건이라도 있으면 아무것도 저장하지 않고</b>, 틀린 줄과 이유를 보여 줍니다.</li>
+        <li>저장한 뒤 서버가 다시 세어서 엑셀의 줄 수 · 수량 합계와 저장된 줄 수 · 수량 합계를 나란히 보여 줍니다.</li>
+        <li>올린 기록은 성공이든 실패든 업로드 이력에 남습니다.</li>
+        <li>계획일에 적용되는 BOM이 없는 품목은 목록에 "없음"으로 표시해 미리 알 수 있게 했습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="order">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2>작업지시</h2>
+      <p class="sec__sum">대기 → 진행 중 → 완료.</p>
+    </div>
+    <div class="sec__body">
+      <figure class="shot">
+        <a href="img/wm-work-orders.png"><img src="img/wm-work-orders.png" width="1280" height="800" alt="작업지시 화면. 작업일, 라인, 품목, 지시 수량, 양품, 불량, 진행률, 상태가 표로 나온다" loading="lazy"></a>
+        <figcaption><b>작업지시.</b> 지시 수량 대비 양품 · 불량 · 진행률이 함께 보입니다.</figcaption>
+      </figure>
+      <ul class="list">
+        <li>아직 지시가 없는 계획을 여러 개 골라 한 번에 만듭니다. 품목 · 라인 · 작업일 · 수량은 계획의 것을 그대로 가져옵니다.</li>
+        <li>첫 실적을 등록하면 저절로 <b>진행 중</b>이 되고, 실적을 모두 취소하면 다시 대기가 됩니다.</li>
+        <li><b>완료</b>한 뒤에는 실적을 등록하거나 취소할 수 없습니다. 지시를 취소하면 계획은 다시 "계획" 상태로 돌아갑니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="result">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2>작업실적</h2>
+      <p class="sec__sum">창고와 생산이 만나는 곳입니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/wm-result-register.png"><img src="img/wm-result-register.png" width="1280" height="800" alt="실적 등록 창. 양품 수량을 넣으면 아래에 투입 예정 부품의 필요 수량, 쓸 수 있는 재고, 부족이 표로 나온다" loading="lazy"></a>
+          <figcaption><b>실적 등록.</b> 수량을 넣으면 필요한 부품과 쓸 수 있는 재고, 부족을 미리 보여 줍니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/wm-results.png"><img src="img/wm-results.png" width="1280" height="800" alt="작업실적 화면. 왼쪽에 작업지시, 오른쪽에 고른 지시의 실적 목록이 나온다" loading="lazy"></a>
+          <figcaption><b>작업실적.</b> 지시마다 실적을 여러 번 등록합니다.</figcaption>
+        </figure>
+      </div>
+      <ul class="list">
+        <li><b>등록하는 순간 재고 원장에 줄이 생깁니다.</b> 양품 수량만큼 만든 품목이 고른 창고에 들어가고, (양품 + 불량) × BOM 소요량만큼 부품이 빠집니다. 불량도 부품은 쓴 것으로 계산합니다.</li>
+        <li>부품은 <b>먼저 들어온 재고부터</b> 씁니다(선입선출). 불량 창고와 사용 중지된 창고의 재고는 쓰지 않습니다.</li>
+        <li>부품이 하나라도 모자라면 등록할 수 없습니다. <b>재고가 0 아래로 내려가는 일은 없습니다.</b></li>
+        <li>실적은 고치지 않습니다. 틀렸으면 취소하고 다시 등록합니다. 취소하면 반대 부호의 줄이 더해져 양품이 빠지고 부품이 원래 창고 · LOT으로 돌아옵니다.</li>
+        <li>어느 창고의 어느 LOT에서 얼마를 썼는지는 실적마다 "투입 내역"으로 남습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="safe">
+    <div class="sec__head">
+      <span class="sec__no">08</span>
+      <h2>숫자가 어긋나지 않게</h2>
+      <p class="sec__sum">여러 사람이 같은 순간에 눌러도.</p>
+    </div>
+    <div class="sec__body">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>상황</th><th>막는 방법</th></tr></thead>
+          <tbody>
+            <tr><td>확정 버튼을 두 번 누름</td><td>전표를 먼저 잠그고 시작합니다. 원장에도 같은 전표의 같은 줄이 같은 사유로 두 번 들어가지 못하게 제약을 걸었습니다. 재고에는 한 번만 들어갑니다.</td></tr>
+            <tr><td>두 사람이 같은 부품을 동시에 씀</td><td>재고를 줄이는 일은 관련 품목을 정해진 순서로 먼저 잠근 뒤 재고를 확인합니다. 한쪽만 성공하고, 재고가 모자라게 나가지 않습니다.</td></tr>
+            <tr><td>같은 계획으로 지시를 동시에 만듦</td><td>계획 하나에 지시는 하나만 만들어집니다. 고른 계획 중 하나라도 이미 지시가 있으면 아무것도 만들지 않습니다.</td></tr>
+            <tr><td>이미 쓴 재고를 취소하려 함</td><td>입고 취소나 실적 취소로 재고가 모자라게 되면 취소할 수 없습니다.</td></tr>
+            <tr><td>엑셀을 올리는 중에 다른 사람이 같은 계획을 바꿈</td><td>전부 되돌리고 다시 올려 달라고 답합니다. 이 경우도 이력에 실패로 남습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">작업지시와 작업실적은 동시에 등록하는 경우를 포함해 104가지 경우를 자동으로 시험했고, 재고가 0 아래로 내려가는 경우가 없는 것을 확인했습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="next">
+    <div class="sec__head">
+      <span class="sec__no">09</span>
+      <h2>범위와 기술</h2>
+      <p class="sec__sum">지금 있는 것과 아직 없는 것.</p>
+    </div>
+    <div class="sec__body">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>영역</th><th>만든 화면</th></tr></thead>
+          <tbody>
+            <tr><td>기준정보 (AMS)</td><td>품목 관리, 거래처 관리, 창고 관리, BOM 관리</td></tr>
+            <tr><td>창고 (WMS)</td><td>입고 등록, 재고 현황, 재고 원장</td></tr>
+            <tr><td>생산 (MES)</td><td>생산계획, 업로드 이력, 작업지시, 작업실적</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">아직 만들지 않은 것: 출고, 부족 자재 계산과 발주, 생산 진행 현황, 검사, LOT 추적 화면, 설비. 순서대로 만들어 가고 있습니다.</p>
+      <ul class="tags">
+        <li>POTAEFRAMEWORK</li><li>Vue 3</li><li>Java 21</li><li>Spring Boot 4</li><li>MyBatis (XML 매퍼)</li><li>PostgreSQL</li><li>Flyway</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>최태훈 포트폴리오 · 화면 캡처는 시연용 가상 데이터입니다.</span>
+    <nav class="foot__nav" aria-label="다른 페이지">
+      <a class="ghost" href="potaeframework.html">← 이전: POTAEFRAMEWORK</a>
+      <a class="ghost" href="../index.html">프로젝트 목록</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>
