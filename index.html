@@ -375,12 +375,15 @@ body { background:var(--bg); color:var(--text); font-size:15px; overflow-x:hidde
    3) 키보드 포커스 테두리가 연두색이라 밝은 바탕에서 안 보였다 → 글자색으로
    4) 높이 720px 이하에서 소개 글을 숨기던 예전 규칙을 푼다 (이제 화면이 아래로 스크롤된다)
    5) 821~1730px: 제목의 강조 구절(시스템으로 만듭니다)이 두 줄로 꺾여 제목이 세 줄이 되고, 처음 열 때 글자가 솟는
-      움직임이 끝나는 순간 아래 내용이 30px 쯤 덜컥 올라왔다 → 강조 구절이 한 줄에 들어가도록 제목 글자를 왼쪽 칸 폭에 맞춘다 */
+      움직임이 끝나는 순간 아래 내용이 30px 쯤 덜컥 올라왔다 → 강조 구절이 한 줄에 들어가도록 제목 글자를 왼쪽 칸 폭에 맞춘다
+   6) 1101px 이상: 무대의 높이는 정해져 있는데 그림은 줄지 않아서, 설명이 서너 줄이면 그림이 설명 글자 위로 겹쳤다
+      → 그림이 남는 높이에 맞게 줄어든다 (예전 규칙의 방식) */
 .stage { display:flex; }
 @media (min-width:1101px) { :root { --t-row:clamp(28px, calc(4.6vw - 23px), 48px); } }
 @media (min-width:821px) { :root { --t-hero:clamp(48px, calc(6.4vw - 2px), 112px); } }
 :focus-visible { outline-color:var(--text); border-radius:2px; }
 .intro__lead { display:block; }
+@media (min-width:1101px) { .stage__art { grid-template-rows:minmax(0,1fr); } .art { width:auto; height:100%; max-width:100%; } }
 </style>
 </head>
 <body>
@@ -482,17 +485,10 @@ var PROJECTS = [
     url: ''
   },
   {
-    category: 'system', kind: 'WMS', icon: 'box',
-    title: 'WMS 창고 관리',
-    desc: '입고, 적치, 출고와 위치별 재고를 한 흐름으로 관리하는 창고 관리 시스템. 전산 재고와 실물 재고를 맞추는 데 초점을 둡니다.',
-    tags: [],
-    url: ''
-  },
-  {
-    category: 'system', kind: 'MES', icon: 'factory',
-    title: 'MES 생산 관리',
-    desc: '생산계획에서 작업지시, 실적, 검사, LOT, 재고까지 이어지는 제조 실행 시스템. 품목·BOM 기준정보와 LOT 추적을 운영합니다.',
-    tags: [],
+    category: 'system', kind: 'WMS · MES', icon: 'factory',
+    title: 'WMS · MES 통합',
+    desc: '기준정보(품목·거래처·창고·BOM)부터 입고, 재고, 생산계획, 작업지시, 작업실적까지 한 흐름으로 이어지는 창고·생산 통합 시스템. 실적을 등록하면 부품 재고가 선입선출로 차감되고 완제품이 입고됩니다.',
+    tags: ['POTAEFRAMEWORK', 'Vue 3', 'Spring Boot 4', 'MyBatis', 'PostgreSQL'],
     url: ''
   },
   {
