@@ -41,9 +41,11 @@ img { display: block; max-width: 100%; height: auto; }
 .fact { min-width: 120px; padding: 10px 14px; display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--line); background: rgba(255,255,255,.32); }
 .fact dt { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--muted); }
 .fact dd { font-size: 15px; font-weight: 800; letter-spacing: -.04em; }
-/* 시연 서버로 가는 자리. 주소가 생기면 .demo--off 를 떼고 a 로 바꾼다 */
+/* 시연 서버로 가는 자리. 서버를 내리면 .demo--off 를 붙이고 a 를 span 으로 바꾼다 */
 .demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding: 16px 18px; border: 1px solid var(--text); background: var(--dark); color: var(--light); box-shadow: 8px 8px 0 var(--mint); }
 .demo__btn { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; background: var(--mint); color: var(--text); font-size: 13px; font-weight: 900; letter-spacing: .02em; text-decoration: none; }
+a.demo__btn:hover { background: var(--light); }
+.demo__text b { font-weight: 800; color: var(--light); }
 .demo--off .demo__btn { background: rgba(240,240,232,.14); color: rgba(240,240,232,.7); }
 .demo__text { flex: 1; min-width: 220px; font-size: 13px; line-height: 1.6; color: rgba(240,240,232,.8); }
 
