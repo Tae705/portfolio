@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoNew · 최태훈 포트폴리오</title>
+<meta name="description" content="관심사 키워드로 여러 언론사의 뉴스를 모아 주는 뉴스 큐레이션 서비스. 5명이 함께 만든 팀 프로젝트.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">최태훈</a>
+    <a class="ghost" href="../index.html">← 프로젝트 목록</a>
+  </header>
+
+  <section class="hero">
+    <span class="chip">PROJECT 04 / TEAM · 중급</span>
+    <h1>MoNew</h1>
+    <p class="hero__lead">관심사와 키워드를 등록하면 여러 언론사의 뉴스를 한곳에 모아 주는 <b>뉴스 큐레이션 서비스</b>입니다. 기사를 읽고 댓글과 좋아요로 의견을 나누고, 새 소식은 알림으로 받습니다. <b>5명이 함께 만든 팀 프로젝트</b>이고, 저는 댓글 도메인 전체를 맡았습니다.</p>
+    <dl class="facts">
+      <div class="fact"><dt>기간</dt><dd>2026.01.05 ~ 01.26</dd></div>
+      <div class="fact"><dt>인원</dt><dd>5명</dd></div>
+      <div class="fact"><dt>맡은 것</dt><dd>댓글 · 좋아요</dd></div>
+      <div class="fact"><dt>내 커밋</dt><dd>43건</dd></div>
+    </dl>
+    <div class="demo">
+      <a class="demo__btn" href="https://monew.onrender.com" target="_blank" rel="noopener">직접 써 보기 <span aria-hidden="true">↗</span></a>
+      <a class="demo__btn demo__btn--line" href="https://github.com/Tae705/monew" target="_blank" rel="noopener">코드 보기 <span aria-hidden="true">↗</span></a>
+      <p class="demo__text">시연 서버가 새 창에서 열립니다. <b>회원가입</b> 후 쓸 수 있습니다. 한동안 접속이 없으면 서버가 쉬기 때문에 처음 열 때 1분쯤 걸릴 수 있습니다.</p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="이 페이지의 차례">
+    <a href="#features"><b>01</b>기능</a>
+    <a href="#screens"><b>02</b>화면</a>
+    <a href="#role"><b>03</b>맡은 것</a>
+    <a href="#team"><b>04</b>팀과 기술</a>
+  </nav>
+
+  <section class="sec" id="features">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2>기능</h2>
+      <p class="sec__sum">관심 있는 뉴스만 골라서.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="list">
+        <li><b>뉴스 기사</b> — 오픈 API와 RSS에서 1시간마다 기사를 모으고, 하루에 한 번 백업 · 복구</li>
+        <li><b>관심사</b> — 관심사와 키워드 등록, 비슷한 이름의 중복 등록 막기, 구독 · 구독 취소</li>
+        <li><b>댓글 · 좋아요</b> — 기사별 댓글 등록 · 수정 · 삭제, 좋아요와 취소, 등록순 · 좋아요순 정렬</li>
+        <li><b>알림</b> — 구독한 관심사의 새 기사, 내 댓글에 달린 좋아요. 확인한 지 1주일 지난 알림은 자동 삭제</li>
+        <li><b>활동 내역</b> — 내가 쓴 댓글, 누른 좋아요, 본 기사</li>
+        <li>목록은 커서 방식 페이지 나누기로 이어서 불러옵니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="screens">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2>화면</h2>
+      <p class="sec__sum">시연 서버의 화면입니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/mn-articles.png"><img src="img/mn-articles.png" width="1280" height="860" alt="뉴스 목록 화면. 검색어, 관심사, 출처(네이버, 한국경제, 조선일보, 연합뉴스), 날짜 조건과 기사 목록" loading="lazy"></a>
+          <figcaption><b>뉴스 목록</b> — 관심사 · 출처 · 날짜로 골라 봅니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/mn-article-detail.png"><img src="img/mn-article-detail.png" width="1280" height="860" alt="기사 상세 화면. 기사 요약, 원문 보기 버튼, 댓글 입력과 등록순 · 좋아요순 정렬" loading="lazy"></a>
+          <figcaption><b>기사 상세 · 댓글</b> — 제가 맡은 댓글과 좋아요가 들어가는 화면입니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/mn-interests.png"><img src="img/mn-interests.png" width="1280" height="860" alt="관심사 화면. 관심사 카드마다 키워드, 구독자 수, 구독 버튼" loading="lazy"></a>
+          <figcaption><b>관심사</b> — 키워드를 정하고 구독합니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/mn-notifications.png"><img src="img/mn-notifications.png" width="1280" height="860" alt="알림 목록. 댓글 좋아요 알림과 관심사 새 기사 알림, 확인 버튼" loading="lazy"></a>
+          <figcaption><b>알림</b> — 새 기사와 내 댓글의 좋아요를 알려 줍니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="role">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2>맡은 것</h2>
+      <p class="sec__sum">댓글 도메인 전체 설계와 구현.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="list">
+        <li><b>댓글</b> — 등록 · 수정 · 삭제. 삭제는 표시만 바꾸는 삭제와 실제로 지우는 삭제를 나눴습니다.</li>
+        <li><b>좋아요</b> — 같은 요청이 여러 번 와도 한 번만 반영되게 만들었습니다.</li>
+        <li><b>커서 방식 목록</b> — 작성 시각과 id로 다음 위치를 정하고, 좋아요순으로 볼 때는 보조 커서를 더해 빠지거나 겹치는 댓글이 없게 했습니다.</li>
+        <li><b>조회 성능</b> — 조회 전용 저장소(QueryDSL)를 따로 두고, 좋아요 수와 내가 눌렀는지를 댓글마다 따로 묻던 N+1 쿼리를 없앴습니다.</li>
+        <li>예외 처리와 응답 구조 설계, 단위 · 통합 테스트, Swagger 문서 정리</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2>팀과 기술</h2>
+      <p class="sec__sum">5명, 약 3주.</p>
+    </div>
+    <div class="sec__body">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>영역</th><th>인원</th></tr></thead>
+          <tbody>
+            <tr><td>관심사 · 구독</td><td>1명</td></tr>
+            <tr><td>알림</td><td>1명</td></tr>
+            <tr><td>뉴스 기사 수집 · 백업</td><td>1명</td></tr>
+            <tr><td>댓글 · 좋아요</td><td>1명 (나)</td></tr>
+            <tr><td>사용자 · 활동 내역 · 배포 자동화</td><td>1명</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tags">
+        <li>Java</li><li>Spring Boot</li><li>Spring Data JPA</li><li>QueryDSL</li><li>Spring Batch</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>AWS</li><li>GitHub Actions</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>최태훈 포트폴리오 · 기사는 공개 뉴스 피드에서 모은 것이고, 사용자와 댓글은 시연용 가상 데이터입니다.</span>
+    <nav class="foot__nav" aria-label="다른 페이지">
+      <a class="ghost" href="wms-mes.html">← WMS · MES 통합</a>
+      <a class="ghost" href="../index.html">프로젝트 목록</a>
+      <a class="ghost" href="hrbank.html">다음: HRBANK →</a>
+    </nav>
+  </footer>
+</div>
+<script src="lightbox.js"></script>
+</body>
+</html>
