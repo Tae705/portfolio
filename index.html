@@ -247,7 +247,7 @@ body { background:var(--bg); color:var(--text); font-size:15px; overflow-x:hidde
 @media (min-width:700px) and (min-height:620px) { .page { height:auto; min-height:100vh; } }
 .top { min-height:52px; padding-bottom:18px; border-bottom:1px solid var(--text); }
 .brand { gap:12px; font-size:14px; font-weight:800; letter-spacing:-.04em; }
-.brand::before { width:24px;height:24px;border-radius:0;background:var(--mint);box-shadow:none;content:"T";color:var(--deep);display:grid;place-items:center;font-size:13px;font-weight:900; }
+.brand::before { width:24px;height:24px;border-radius:0;background:url(brand.png) center/cover;box-shadow:none;content:""; }   /* 로고 그림 (탭 아이콘과 같은 그림) */
 .ghost { height:42px;padding:0 18px;border:1px solid var(--text);border-radius:2px;color:var(--text);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;transition:background .25s,color .25s,transform .25s; }
 .ghost:hover { background:var(--text);color:var(--bg);border-color:var(--text);transform:translate(-3px,-3px); }
 .main { flex:1;min-height:660px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:var(--gap-col);align-items:stretch; }

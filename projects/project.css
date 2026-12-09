@@ -27,7 +27,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ----- 맨 위 줄 ----- */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding-bottom: 18px; border-bottom: 1px solid var(--text); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
-.brand::before { content: "T"; width: 24px; height: 24px; display: grid; place-items: center; background: var(--mint); font-size: 13px; font-weight: 900; }
+.brand::before { content: ""; width: 24px; height: 24px; background: url(../brand.png) center / cover; }   /* 로고 그림 (탭 아이콘과 같은 그림) */
 .ghost { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border: 1px solid var(--text); border-radius: 2px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-decoration: none; transition: background .25s, color .25s, transform .25s; }
 .ghost:hover { background: var(--text); color: var(--bg); transform: translate(-3px, -3px); }
 
