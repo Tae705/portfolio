@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weatherfit · 최태훈 포트폴리오</title>
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="날씨와 내 옷장을 바탕으로 옷차림을 추천하고, OOTD 피드 · 팔로우 · DM · 알림으로 나누는 패션 소셜 서비스. 5명이 함께 만든 팀 프로젝트.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">최태훈</a>
+    <a class="ghost" href="../index.html">← 프로젝트 목록</a>
+  </header>
+
+  <section class="hero">
+    <span class="chip">PROJECT 03 / TEAM · 고급</span>
+    <h1>Weatherfit</h1>
+    <p class="hero__lead">내 위치의 날씨와 옷장에 등록한 옷을 바탕으로 오늘 입을 옷을 추천하고, 입은 옷(OOTD)을 피드로 나누는 <b>패션 추천 소셜 서비스 "옷장을 부탁해"</b>입니다. <b>5명이 함께 만든 팀 프로젝트</b>이고, 저는 인증 · 사용자 · 프로필을 맡았습니다. 끝난 뒤에는 혼자 Vue 3 화면과 MyBatis 로 다시 만들면서 보안 문제를 바로잡았습니다.</p>
+    <dl class="facts">
+      <div class="fact"><dt>기간</dt><dd>2026.03.11 ~ 04.17</dd></div>
+      <div class="fact"><dt>인원</dt><dd>5명</dd></div>
+      <div class="fact"><dt>맡은 것</dt><dd>인증 · 사용자 · 프로필</dd></div>
+      <div class="fact"><dt>내 커밋</dt><dd>89건</dd></div>
+    </dl>
+    <div class="demo">
+      <a class="demo__btn" href="https://weatherfit-pz2r.onrender.com" target="_blank" rel="noopener">직접 써 보기 <span aria-hidden="true">↗</span></a>
+      <a class="demo__btn demo__btn--line" href="https://github.com/Tae705/weatherfit" target="_blank" rel="noopener">코드 보기 <span aria-hidden="true">↗</span></a>
+      <p class="demo__text">시연 서버가 새 창에서 열립니다. <b>회원가입</b> 후 쓸 수 있습니다. 한동안 접속이 없으면 서버가 쉬기 때문에 처음 열 때 1분쯤 걸릴 수 있습니다.</p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="이 페이지의 차례">
+    <a href="#features"><b>01</b>기능</a>
+    <a href="#screens"><b>02</b>화면</a>
+    <a href="#role"><b>03</b>맡은 것</a>
+    <a href="#team"><b>04</b>팀과 기술</a>
+  </nav>
+
+  <section class="sec" id="features">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2>기능</h2>
+      <p class="sec__sum">오늘 날씨에 맞는 옷을, 내 옷장에서.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="list">
+        <li><b>날씨별 옷 추천</b> — 내 위치의 날씨와 체감 온도 민감도, 옷장에 있는 옷을 함께 보고 오늘 입을 옷을 골라 줍니다.</li>
+        <li><b>옷장</b> — 옷 등록 · 수정 · 삭제, 두께 · 계절 같은 옷 속성은 관리자가 정합니다.</li>
+        <li><b>피드</b> — 입은 옷(OOTD) 올리기, 댓글 · 좋아요, 날씨 · 강수로 골라 보기와 검색</li>
+        <li><b>팔로우 · DM</b> — 다른 사용자 팔로우, 실시간 1:1 메시지(웹소켓)</li>
+        <li><b>알림</b> — 좋아요 · 댓글 · 팔로우 · DM · 날씨 변화를 실시간(SSE)으로 알려 줍니다.</li>
+        <li><b>회원 · 관리자</b> — 회원가입 · 로그인, 소셜 로그인(Google · Kakao), 임시 비밀번호, 관리자의 권한 변경 · 계정 잠금</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="screens">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2>화면</h2>
+      <p class="sec__sum">다시 만든 버전(시연 서버)의 화면입니다.</p>
+    </div>
+    <div class="sec__body">
+      <div class="shots">
+        <figure class="shot">
+          <a href="img/wf-recommendations.png"><img src="img/wf-recommendations.png" width="1440" height="900" alt="날씨별 옷 추천 화면. 현재 위치의 기온 · 습도 · 강수 · 바람과 5일 예보, 오늘 날씨에 맞춘 셔츠 · 슬랙스 · 코트 추천" loading="lazy"></a>
+          <figcaption><b>날씨별 옷 추천</b> — 오늘 날씨와 내 옷장을 바탕으로 골라 줍니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/wf-feeds.png"><img src="img/wf-feeds.png" width="1440" height="900" alt="피드 화면. 검색, 날씨 · 강수 · 정렬 조건과 OOTD 카드 목록(기온, 옷 사진, 좋아요 · 댓글 수)" loading="lazy"></a>
+          <figcaption><b>피드</b> — 날씨별로 다른 사람의 OOTD를 둘러봅니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/wf-login.png"><img src="img/wf-login.png" width="1440" height="900" alt="로그인 화면. 이메일과 비밀번호 입력, 비밀번호 찾기와 회원가입 링크" loading="lazy"></a>
+          <figcaption><b>로그인</b> — 제가 맡은 인증 영역의 화면입니다.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="img/wf-admin-users.png"><img src="img/wf-admin-users.png" width="1440" height="900" alt="관리자 사용자 관리 화면. 이메일 검색, 권한 · 상태 조건과 사용자 목록, 계정 잠금과 관리자 권한 스위치" loading="lazy"></a>
+          <figcaption><b>사용자 관리</b> — 권한을 바꾸거나 잠그면 그 사용자는 바로 로그아웃됩니다.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="role">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2>맡은 것</h2>
+      <p class="sec__sum">인증 · 사용자 · 프로필, 그리고 혼자 다시 만들기.</p>
+    </div>
+    <div class="sec__body">
+      <ul class="list">
+        <li><b>로그인과 토큰</b> — JWT 로그인, 소셜 로그인(Google · Kakao), 임시 비밀번호 발급, 계정 잠금. 서버가 여러 대여도 로그인이 유지되도록 토큰 저장 구조를 바꿨습니다.</li>
+        <li><b>권한 상승 차단</b> — 다시 만들면서, 로그인한 누구나 자신을 관리자로 올리고 다른 계정을 잠글 수 있던 문제를 찾아, 관리자만 쓸 수 있게 막고 본인 확인을 넣었습니다.</li>
+        <li><b>토큰 보안</b> — 다시 만들면서, 코드에 박혀 있던 토큰 서명 키를 설정으로 빼고, 리프레시 토큰을 쓸 때마다 새로 바꾸며, 권한이 바뀌거나 잠기면 그 자리에서 토큰을 무효로 만들었습니다.</li>
+        <li><b>다시 만들기 (혼자)</b> — 화면은 Vue 3 로 새로 쓰고, 데이터 처리(JPA · QueryDSL)는 MyBatis SQL 로 바꿨습니다. Elasticsearch · Kafka 같은 외부 구성을 걷어내 PostgreSQL 하나만 있으면 돌아가게 했습니다.</li>
+        <li><b>그 과정에서 고친 것</b> — 피드 목록 쿼리를 7개에서 3개로 줄이고, 모든 사용자의 알림이 보이던 검색, 인증 없는 웹소켓, 한 번도 실행되지 않던 날씨 수집 작업을 바로잡았습니다. 실제 PostgreSQL 에서 도는 테스트 300개로 확인합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2>팀과 기술</h2>
+      <p class="sec__sum">5명, 약 5주.</p>
+    </div>
+    <div class="sec__body">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>영역</th><th>인원</th></tr></thead>
+          <tbody>
+            <tr><td>인증 · 사용자 · 프로필</td><td>1명 (나)</td></tr>
+            <tr><td>옷장 · 옷 속성</td><td>1명</td></tr>
+            <tr><td>피드 · 댓글 · 좋아요</td><td>1명</td></tr>
+            <tr><td>팔로우 · DM · 알림 · 추천</td><td>1명</td></tr>
+            <tr><td>날씨 수집</td><td>1명</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tags">
+        <li>Java 21</li><li>Spring Boot</li><li>Spring Security</li><li>JWT · OAuth2</li><li>WebSocket · SSE</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>AWS</li><li>GitHub Actions</li><li>Vue 3 · MyBatis (다시 만든 버전)</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>최태훈 포트폴리오 · 화면의 사용자와 게시물은 시연용 가상 데이터입니다.</span>
+    <nav class="foot__nav" aria-label="다른 페이지">
+      <a class="ghost" href="wms-mes.html">← WMS · MES 통합</a>
+      <a class="ghost" href="../index.html">프로젝트 목록</a>
+      <a class="ghost" href="monew.html">다음: MoNew →</a>
+    </nav>
+  </footer>
+</div>
+<script src="lightbox.js"></script>
+</body>
+</html>
